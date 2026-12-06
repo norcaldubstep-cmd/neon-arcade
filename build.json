@@ -1,0 +1,48 @@
+{
+  "builtAt": "2026-12-06T03:38:26.535Z",
+  "siteUrl": "https://norcaldubstep-cmd.github.io/neon-arcade",
+  "basePath": "/neon-arcade",
+  "cname": null,
+  "games": [
+    {
+      "slug": "neon-forge",
+      "title": "Neon Forge",
+      "version": "1.0.0",
+      "orientation": "any",
+      "bytes": 126911
+    },
+    {
+      "slug": "neon-merge",
+      "title": "Neon Merge",
+      "version": "1.0.0",
+      "orientation": "portrait",
+      "bytes": 116916
+    },
+    {
+      "slug": "neon-survivor",
+      "title": "Neon Survivor",
+      "version": "3.0.0",
+      "orientation": "any",
+      "bytes": 192387
+    },
+    {
+      "slug": "orbit-dash",
+      "title": "Orbit Dash",
+      "version": "1.0.0",
+      "orientation": "any",
+      "bytes": 127656
+    }
+  ],
+  "skipped": [],
+  "pages": [
+    "/",
+    "/games/neon-forge/",
+    "/games/neon-merge/",
+    "/games/neon-survivor/",
+    "/games/orbit-dash/",
+    "/about/",
+    "/privacy/",
+    "/terms/",
+    "/contact/"
+  ]
+}

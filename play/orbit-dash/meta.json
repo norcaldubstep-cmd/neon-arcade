@@ -1,0 +1,27 @@
+{
+  "slug": "orbit-dash",
+  "title": "Orbit Dash",
+  "tagline": "One tap. Two orbits. Zero room for error.",
+  "shortDescription": "Flip between orbits to dodge bars, spikes, swinging blades and lasers around a neon core. One-touch arcade with combos, skins and daily missions.",
+  "longDescription": "Orbit Dash is a one-touch endless arcade game. Your ship circles a glowing core on two orbit lanes; tap to flip between them and thread through 26 hand-crafted hazard patterns: solid bars, spike fields, swinging blades that slide between lanes, and lasers that telegraph before they fire. The closer you shave past a hazard, the bigger the near-miss bonus and the higher your combo multiplier climbs, with sound effects that pitch up as you chain.\n\nThe speed and pattern complexity ramp across five difficulty tiers, so your first run ends in under a minute while skilled runs stretch past three. Every run earns coins to spend in the Hangar on 13 ships and 6 trail effects, several of which can only be unlocked by achievements like scoring 5,000 in one run or chaining 25 near misses.\n\nCome back every day for a streak bonus, three fresh missions and a free prize wheel spin. Revive once per run to continue exactly where you crashed, and double your coins at the end of a great run. Works on desktop (space, click or arrow keys) and mobile (tap), portrait or landscape.",
+  "genre": ["arcade", "skill"],
+  "tags": ["one-touch", "endless", "neon", "dodge", "reflex", "high score", "space", "casual", "hypercasual"],
+  "orientation": "any",
+  "controls": "Tap / click / space / arrow keys to flip orbit. Esc or P to pause.",
+  "ageRating": "everyone",
+  "version": "1.0.0",
+  "features": [
+    "One-touch controls: tap to flip between inner and outer orbit",
+    "26 hand-made hazard patterns across 5 difficulty tiers, mixed by a procedural sequencer",
+    "Near-miss bonus and x5 combo multiplier with pitch-rising SFX",
+    "13 ship skins + 6 trail effects, unlocked with coins or achievements",
+    "16 achievements, 3 daily missions, daily streak bonus and prize wheel",
+    "Dramatic NEW BEST moment, slow-mo death, screen shake and hit flash",
+    "Procedural Web Audio music that intensifies with difficulty",
+    "Revive once per run and double coins via rewarded placements"
+  ],
+  "monetization": {
+    "rewarded": ["revive (continue run)", "double coins at game over", "daily prize wheel spin", "24h skin trial"],
+    "interstitial": ["game over -> retry/menu (rate limited)"]
+  }
+}

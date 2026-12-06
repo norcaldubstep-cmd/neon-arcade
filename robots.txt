@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+# Raw game builds are embedded by the /games/<slug>/ pages; keep search engines on the wrapper pages.
+Disallow: /neon-arcade/play/
+
+Sitemap: https://norcaldubstep-cmd.github.io/neon-arcade/sitemap.xml

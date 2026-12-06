@@ -1,0 +1,72 @@
+{
+  "slug": "neon-survivor",
+  "title": "Neon Survivor",
+  "tagline": "Survive the neon swarm. Level up. Conquer eight worlds.",
+  "shortDescription": "Neon space roguelite shooter: drag to fly, auto-fire at endless hordes, pick upgrades mid-run, unlock 9 ships and beat 8 bosses in campaign or survival.",
+  "longDescription": "Neon Survivor is a fast, glowing space roguelite you can pick up in seconds and keep playing for hours. Fly with one thumb or the arrow keys while your ship auto-fires at the nearest enemy, dash through bullet patterns, and watch the screen fill with particles, combos and floating damage numbers. Every kill drops XP and coins; every level-up hands you three upgrade cards; build Homing Missiles, Chain Lightning, Orbital Drones, Laser Beams and Pulse Novas into a screen-clearing arsenal.\n\nCampaign mode warps you through eight hand-tuned areas - Deep Space, the Asteroid Belt, the Crimson Nebula, Planet Vurn, the Frozen Expanse, the Inferno, the Void and the Galactic Core - each ending in a boss with its own attack patterns. Progress is checkpointed, so a death never costs you an area. Survival mode is a Zombies-style gauntlet of ghost-ship hordes: clear rounds, bank points, and spend them at the Refit Bay between waves. Every fifth round is a boss horde.\n\nBetween runs you spend coins and gems in the Hangar (9 ships from the nimble Scout to the Eclipse warship), bolt on equippable Modules, buy permanent Upgrades and climb a 50-level account rank with Prestige. Daily missions, a 7-day login streak, 19 achievements and local leaderboards keep every session rewarding. Procedural synthwave soundtrack and all sound effects are generated live - the whole game loads in under a second.",
+  "genre": ["arcade", "shooter", "roguelite"],
+  "tags": ["survival", "roguelite", "space", "shooter", "bullet-heaven", "neon", "upgrades", "boss-fight", "one-touch", "endless", "arcade", "sci-fi"],
+  "orientation": "any",
+  "controls": "Desktop: WASD / arrow keys to fly, Space or Shift to dash, mouse-drag also steers. Touch: drag anywhere to fly, tap DASH. Your ship auto-fires at the nearest enemy.",
+  "ageRating": "everyone",
+  "version": "3.0.0",
+  "entry": "index.html",
+  "saveKey": "neon_survivor_save_v2",
+  "features": [
+    "Two modes: 8-area Campaign with bosses, and endless Survival rounds with a Refit Bay perk shop",
+    "9 unlockable ships, each with its own weapon profile and 12 upgrade levels",
+    "5 stackable weapon systems (missiles, laser, drones, chain lightning, nova) plus 12 run upgrades",
+    "12 equippable Modules, 6 permanent Upgrades, 8 gem Power Ups",
+    "50-level account rank with Prestige, 19 achievements, 3 daily missions, 7-day login streak",
+    "Local Survival and Campaign leaderboards with a pilot name",
+    "Procedural synthwave soundtrack and SFX via Web Audio - no audio files",
+    "One-thumb touch controls and full keyboard support; works in any viewport",
+    "Loads in under 1 second, zero external assets, runs offline"
+  ],
+  "monetization": {
+    "rewarded": ["revive on death", "double banked coins on death", "daily free gems (menu + store)"],
+    "interstitial": ["leaving the game-over screen via Retry or Main Menu (after stats + revive offer; never at run start; adapter rate-limits to one per 2.5 min)"],
+    "events": {
+      "gameplayStart": ["run start (campaign stage / survival)", "resume from pause", "revive", "next survival round"],
+      "gameplayStop": ["death", "pause menu opened", "return to main menu", "stage clear / area clear screens"],
+      "happyTime": ["boss kill", "new best survival round", "new best campaign stage", "achievement unlock"]
+    },
+    "webHostBehaviour": "On host 'web' (itch.io, Newgrounds, own site) there is no ad inventory: rewarded placements show an honest BONUS card with a Claim button (no fake countdown) and grant; interstitials are skipped. Real-money items are hidden on every host except 'capacitor'."
+  },
+  "iap": {
+    "host": "capacitor",
+    "bridge": "window.__nativeIAP = { ready: boolean, getPrices(): Promise<Record<sku,string>>, buy(sku): Promise<{ ok: boolean, sku: string }>, restore(): Promise<string[]> }",
+    "adsBridge": "window.__nativeAds = { showInterstitial(): Promise<void>, showRewarded(): Promise<boolean> }",
+    "grantRule": "The game grants ONLY when buy() resolves with ok === true (it grants r.sku, falling back to the requested sku). Any other result or a rejection grants nothing and shows 'Purchase cancelled' / 'Purchase failed'. Prices from getPrices() replace the USD fallbacks in the store UI when present. restore() is called from the store's 'Restore Purchases' button and re-grants only the non-consumables listed below that the save does not already own.",
+    "skus": [
+      { "sku": "gems_100",     "type": "consumable",     "grant": { "gems": 100 },  "fallbackPrice": "$0.99",  "title": "100 Gems (Handful)" },
+      { "sku": "gems_550",     "type": "consumable",     "grant": { "gems": 550 },  "fallbackPrice": "$4.99",  "title": "550 Gems (Stack, +10%)" },
+      { "sku": "gems_1200",    "type": "consumable",     "grant": { "gems": 1200 }, "fallbackPrice": "$9.99",  "title": "1200 Gems (Chest, +20%)" },
+      { "sku": "gems_2800",    "type": "consumable",     "grant": { "gems": 2800 }, "fallbackPrice": "$19.99", "title": "2800 Gems (Vault, +40%)" },
+      { "sku": "gems_8000",    "type": "consumable",     "grant": { "gems": 8000 }, "fallbackPrice": "$49.99", "title": "8000 Gems (Galaxy, +60%)" },
+      { "sku": "remove_ads",   "type": "non-consumable", "grant": { "noAds": true }, "fallbackPrice": "$1.99", "title": "Remove Ads", "note": "Sets save.noAds = true: the game stops requesting interstitials. Rewarded bonus videos remain opt-in." },
+      { "sku": "starter_pack", "type": "non-consumable", "grant": { "gems": 300, "coins": 2000, "coinMultiplier": 2, "noAds": true }, "fallbackPrice": "$2.99", "title": "Starter Pack", "note": "Owned when save.coinMultiplier > 1 && save.noAds." }
+    ],
+    "events": {
+      "neon:iap": "The game listens: { type: 'ready' } re-renders the store with live prices; { type: 'purchased' | 'consumable-recovered', sku, orderId } grants the sku unless buy() already settled that sku in the last 15 s or the orderId was granted before (save.iapOrders, last 50).",
+      "neon:back": "Handled: PLAYING -> pause menu, PAUSE -> resume, STORE/HANGAR -> main menu (preventDefault); on the main menu the default (minimise) is allowed; decision overlays swallow the press.",
+      "privacyOptions": "If window.__nativeAds.privacyOptionsRequired is true the pause menu shows a 'Privacy options' button that calls window.__nativeAds.showPrivacyOptions()."
+    },
+    "notes": [
+      "Pack sizes kept from the existing GEM_PACKS (100/550/1200/2800/8000), so skus are gems_<n> as instructed; there is no gems_3000.",
+      "buy() results: ok === true -> grant; { pending: true } -> 'Payment pending' note (credited later via neon:iap); anything else -> 'Purchase cancelled' / 'Purchase failed', nothing granted.",
+      "The store is rendered only when Monetize.host === 'capacitor' AND window.__nativeIAP exists with ready !== false; otherwise real-money cards are hidden (web) or disabled with 'Connecting to Google Play...' (native without bridge).",
+      "Interstitials are also suppressed by save.noAds inside the game (MZ.interstitial), independent of the adapter."
+    ]
+  },
+  "portal": {
+    "sdk": "monetize.js (studio shared adapter) auto-detects crazygames | poki | gamedistribution | capacitor | web and lazy-loads only that SDK",
+    "gameDistributionGameId": "TODO - paste into GD_GAME_ID in game.js after registering on gamedistribution.com",
+    "externalRequests": "none except the portal SDK script loaded by monetize.js",
+    "externalLinks": "none",
+    "iframeSafe": true,
+    "fileProtocolSafe": true,
+    "pauseOnHidden": true,
+    "dialogs": "none (no alert/confirm/prompt)"
+  }
+}

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#0a0a18">
+<meta name="description" content="Neon Forge — tap the forge, build drones and reactors, ascend for Stardust. An idle star-metal foundry.">
+<title>Neon Forge — Idle Star-Metal Foundry</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="app" class="app">
+
+  <header class="hud">
+    <div class="brand" aria-label="Neon Forge">NEON<span>FORGE</span></div>
+    <div class="hud-stats">
+      <div class="hud-stat hud-alloy" title="Alloy">
+        <span class="lbl">Alloy</span><span id="hud-alloy" class="val">0</span>
+      </div>
+      <div class="hud-stat hud-income" title="Income per second">
+        <span class="lbl">per sec</span><span id="hud-income" class="val">0</span>
+      </div>
+      <div class="hud-stat hud-stardust" id="hud-stardust-wrap" title="Stardust (spendable)">
+        <span class="lbl">Stardust</span><span id="hud-stardust" class="val">★0</span>
+      </div>
+      <div class="hud-stat hud-flux hidden" id="hud-flux-wrap" title="Flux">
+        <span class="lbl">Flux</span><span id="hud-flux" class="val">◆0</span>
+      </div>
+    </div>
+    <button id="btn-settings" class="icon-btn" aria-label="Settings" title="Settings">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.6 7.6 0 0 0 .1-1 7.6 7.6 0 0 0-.1-1l2.1-1.6a.5.5 0 0 0 .1-.6l-2-3.5a.5.5 0 0 0-.6-.2l-2.5 1a7.3 7.3 0 0 0-1.7-1l-.4-2.6a.5.5 0 0 0-.5-.4h-4a.5.5 0 0 0-.5.4l-.4 2.6a7.3 7.3 0 0 0-1.7 1l-2.5-1a.5.5 0 0 0-.6.2l-2 3.5a.5.5 0 0 0 .1.6L4.5 11a7.6 7.6 0 0 0 0 2l-2.1 1.6a.5.5 0 0 0-.1.6l2 3.5c.1.2.4.3.6.2l2.5-1a7.3 7.3 0 0 0 1.7 1l.4 2.6c0 .2.2.4.5.4h4c.3 0 .5-.2.5-.4l.4-2.6a7.3 7.3 0 0 0 1.7-1l2.5 1c.2.1.5 0 .6-.2l2-3.5a.5.5 0 0 0-.1-.6L19.4 13ZM12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Z"/></svg>
+    </button>
+  </header>
+
+  <main class="main">
+    <section class="forge-pane" id="forge-pane">
+      <canvas id="forge" aria-label="The forge. Tap to smelt Alloy."></canvas>
+      <div class="forge-overlay">
+        <div class="forge-top">
+          <div class="big-alloy"><span id="big-alloy">0</span><small>ALLOY</small></div>
+          <div class="big-income"><span id="big-income">+0</span> <small>/ SEC</small></div>
+          <div class="buff-row" id="buff-row"></div>
+        </div>
+        <div class="forge-bottom">
+          <div class="hint hidden" id="hint"></div>
+          <div class="heat-wrap" id="heat-wrap">
+            <div class="heat-label"><span id="heat-label">HEAT</span><span id="heat-pct">0%</span></div>
+            <div class="heat-bar"><div id="heat-fill"></div></div>
+          </div>
+          <div class="boosts">
+            <button id="btn-frenzy" class="boost-btn">
+              <b>FRENZY ×2</b><small id="frenzy-sub">Double income for 4 min</small><em class="ad-tag">FREE</em>
+            </button>
+            <button id="btn-warp" class="boost-btn">
+              <b>TIME WARP</b><small id="warp-sub">Claim 2 h of production</small><em class="ad-tag">FREE</em>
+            </button>
+          </div>
+          <button id="btn-ascend-quick" class="ascend-quick hidden">ASCEND NOW · <span id="ascend-quick-gain">★0</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <nav class="tabs" role="tablist">
+        <button class="tab active" data-tab="forge" role="tab">FORGE</button>
+        <button class="tab" data-tab="upgrades" role="tab">UPGRADES<i class="badge hidden" id="badge-upgrades"></i></button>
+        <button class="tab" data-tab="ascend" role="tab">ASCEND<i class="badge hidden" id="badge-ascend"></i></button>
+        <button class="tab hidden" data-tab="flux" role="tab" id="tab-btn-flux">FLUX<i class="badge hidden" id="badge-flux"></i></button>
+        <button class="tab" data-tab="awards" role="tab">AWARDS<i class="badge hidden" id="badge-awards"></i></button>
+      </nav>
+
+      <div class="tab-body active" id="tab-forge">
+        <div class="toolbar">
+          <div class="buy-mode" id="buy-mode">
+            <span class="lbl">BUY</span>
+            <button data-mode="1" class="active">×1</button>
+            <button data-mode="10">×10</button>
+            <button data-mode="100">×100</button>
+            <button data-mode="max">MAX</button>
+          </div>
+          <button id="btn-autobuy" class="chip hidden" title="Auto-Forge buys the cheapest generator every 2 seconds">AUTO <b>ON</b></button>
+        </div>
+        <div id="gen-list" class="list"></div>
+      </div>
+
+      <div class="tab-body" id="tab-upgrades">
+        <div class="section-title">AVAILABLE <span id="upg-count"></span></div>
+        <div id="upg-list" class="list"></div>
+        <div class="section-title">PURCHASED <span id="upg-owned-count"></span></div>
+        <div id="upg-owned" class="chips"></div>
+      </div>
+
+      <div class="tab-body" id="tab-ascend">
+        <div class="card ascend-card">
+          <div class="card-title">ASCENSION</div>
+          <p class="card-text">Collapse the forge into <b class="c-mag">Stardust</b>. Every Stardust you have ever earned boosts all income by <b class="c-yel">+3%</b>, forever. Alloy, generators and upgrades reset.</p>
+          <div class="kv">
+            <div><span class="lbl">Alloy this run</span><span id="asc-run" class="val">0</span></div>
+            <div><span class="lbl">Stardust on ascend</span><span id="asc-gain" class="val c-mag">★0</span></div>
+            <div><span class="lbl">Income bonus</span><span id="asc-bonus" class="val c-yel">+0%</span></div>
+          </div>
+          <div class="progress"><div id="asc-progress"></div></div>
+          <div id="asc-req" class="card-sub"></div>
+          <button id="btn-ascend" class="big-btn mag" disabled>ASCEND</button>
+        </div>
+        <div class="section-title">STAR CHART <span id="chart-stardust">★0 to spend</span></div>
+        <div id="chart-list" class="list"></div>
+      </div>
+
+      <div class="tab-body" id="tab-flux">
+        <div class="card flux-card">
+          <div class="card-title">FLUX CONDENSER</div>
+          <p class="card-text">Rare <b class="c-cyan">Flux</b> condenses from Overdrives, Ascensions, daily streaks and achievements. Spend it on things Alloy cannot buy.</p>
+          <div class="kv">
+            <div><span class="lbl">Flux</span><span id="flux-bal" class="val c-cyan">◆0</span></div>
+            <div><span class="lbl">Earned lifetime</span><span id="flux-earned" class="val">0</span></div>
+          </div>
+        </div>
+        <div class="section-title">FLUX MARKET</div>
+        <div id="flux-list" class="list"></div>
+      </div>
+
+      <div class="tab-body" id="tab-awards">
+        <div class="section-title">ACHIEVEMENTS <span id="ach-count"></span></div>
+        <div class="card-sub" id="ach-bonus"></div>
+        <div id="ach-grid" class="ach-grid"></div>
+        <div class="section-title">STATISTICS</div>
+        <div id="stats-list" class="stats"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+  <div id="flash" class="flash" aria-hidden="true"></div>
+
+  <div id="modal-root" class="modal-root hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal" id="modal">
+      <div class="modal-title" id="modal-title"></div>
+      <div class="modal-body" id="modal-body"></div>
+      <div class="modal-actions" id="modal-actions"></div>
+    </div>
+  </div>
+
+  <div id="play-screen" class="play-screen">
+    <canvas id="play-bg" class="play-bg" aria-hidden="true"></canvas>
+    <div class="play-card">
+      <div class="play-kicker">NEON ARCADE PRESENTS</div>
+      <div class="play-title">NEON<span>FORGE</span></div>
+      <div class="play-sub">IDLE STAR-METAL FOUNDRY</div>
+      <button id="btn-play" class="play-btn">PLAY</button>
+      <div class="play-foot" id="play-foot">Tap the forge · Build the foundry · Ascend for Stardust</div>
+    </div>
+  </div>
+
+</div>
+<script src="./monetize.js"></script>
+<script src="./game.js"></script>
+</body>
+</html>

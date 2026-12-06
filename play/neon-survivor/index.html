@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0a0a18" />
+  <meta name="description" content="Neon Survivor - a neon space roguelite shooter. Survive endless hordes, level up mid-run, unlock 9 ships and take down 8 bosses." />
+  <title>Neon Survivor</title>
+  <!-- inline favicon: zero external requests -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a18'/%3E%3Cpath d='M32 8 L48 50 L32 42 L16 50 Z' fill='%232ff3ff'/%3E%3C/svg%3E" />
+  <!-- plain tags only (no document.write): portals load games inside iframes where document.write breaks -->
+  <link rel="stylesheet" href="style.css?v=3.0.0" />
+</head>
+<body>
+  <div id="game-wrap">
+    <canvas id="game"></canvas>
+
+    <!-- In-game HUD -->
+    <div id="hud" class="hidden">
+      <div class="hud-top">
+        <div class="hud-stat"><span class="hud-label" id="lbl-stage">STAGE</span><span id="hud-stage">1</span></div>
+        <div class="hud-stat"><span class="hud-label" id="lbl-time">TIME</span><span id="hud-time">0</span></div>
+        <div class="hud-stat"><span class="hud-label" id="lbl-coins">COINS</span><span id="hud-coins">0</span></div>
+        <div class="hud-stat"><span class="hud-label">KILLS</span><span id="hud-kills">0</span></div>
+      </div>
+      <div class="hud-bars">
+        <div class="bar hp-bar"><div id="hp-fill" class="bar-fill"></div><span id="hp-text" class="bar-text"></span></div>
+        <div class="bar xp-bar"><div id="xp-fill" class="bar-fill"></div><span id="xp-text" class="bar-text">LV 1</span></div>
+      </div>
+      <div id="combo" class="combo"></div>
+    </div>
+
+    <button id="btn-menu" class="menu-btn hidden" title="Menu">☰</button>
+    <button id="btn-dash" class="dash-btn hidden">DASH</button>
+
+    <!-- Boss health bar -->
+    <div id="boss-bar" class="boss-bar hidden">
+      <div id="boss-name" class="boss-name">BOSS</div>
+      <div class="boss-track"><div id="boss-fill" class="boss-fill"></div></div>
+    </div>
+
+    <!-- Area intro banner -->
+    <div id="banner" class="banner"></div>
+
+    <!-- Overlays -->
+    <div id="overlay" class="overlay">
+      <!-- content injected by JS -->
+    </div>
+  </div>
+
+  <!-- monetize.js must load before game.js (host detection + ad/analytics adapter) -->
+  <script src="monetize.js?v=3.0.0"></script>
+  <script src="game.js?v=3.0.0"></script>
+</body>
+</html>

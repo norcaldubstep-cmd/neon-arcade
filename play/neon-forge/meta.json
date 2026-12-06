@@ -1,0 +1,29 @@
+{
+  "slug": "neon-forge",
+  "title": "Neon Forge",
+  "tagline": "Tap, build, ascend. An idle foundry that smelts stars.",
+  "shortDescription": "Tap the forge, build drones and reactors, trigger Overdrive and ascend for Stardust. A neon idle game that keeps earning while you're away.",
+  "longDescription": "Neon Forge is an idle incremental game set in a neon space foundry. Tap the forge to smelt your first Alloy, then put it to work: Scrap Drones, Arc Smelters, Plasma Crucibles, Fusion Kilns and six more tiers of star-metal machinery smelt for you around the clock, each with its own milestone multipliers and upgrades.\n\nActive players get a Heat bar: tap fast enough to push the forge into Overdrive for a burst of triple income, then chase 24 upgrades, synergies and achievements that each add permanent income. When your run hits ten million Alloy, Ascend to collapse the forge into Stardust. Every Stardust boosts all future income forever and unlocks the Star Chart: Auto-Forge, Head Starts, Deep Sleep for longer offline earnings, and the Flux Condenser, a second currency with its own market.\n\nThe forge keeps smelting while you are gone (up to 8 hours with upgrades), a daily streak rewards coming back, and every number is formatted all the way up to aa, ab and beyond. Works on desktop and touch, saves automatically, and runs entirely offline.",
+  "genre": ["idle", "clicker", "incremental"],
+  "tags": ["idle", "clicker", "incremental", "prestige", "space", "neon", "tycoon", "offline"],
+  "orientation": "any",
+  "controls": "Click or tap the forge; click/tap to buy. Space or Enter also taps. Everything works with one finger.",
+  "ageRating": "everyone",
+  "version": "1.0.0",
+  "features": [
+    "10 generator tiers with exponential costs and ×2 milestone multipliers",
+    "24 upgrades including synergies, tap power and Heat tuning",
+    "Heat bar and Overdrive: active tapping burst for ×3 income",
+    "Ascension prestige with Stardust that boosts income forever",
+    "Star Chart meta-progression: Auto-Forge, Head Start, Deep Sleep, Blueprint Vault",
+    "Flux: a second currency unlocked by prestige with its own market",
+    "Offline earnings up to 8 h with a Welcome Back summary",
+    "Daily streak bonus, 24 achievements, milestone flashes",
+    "Buy ×1 / ×10 / ×100 / MAX, number format toggle, sound and music toggles",
+    "Procedural neon art, particles and Web Audio synth soundtrack"
+  ],
+  "monetization": {
+    "rewarded": ["frenzy: 2x income for 4 minutes", "time warp: claim 2 hours of production", "stardust surge: +50% Stardust on ascension", "double offline earnings"],
+    "interstitial": ["after ascension"]
+  }
+}

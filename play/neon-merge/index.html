@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a18">
+<meta name="description" content="Neon Merge - drop glowing orbs, merge matching pairs and grow a Neon Sun. A physics merge puzzle by Neon Arcade.">
+<title>Neon Merge</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="c" aria-label="Neon Merge game canvas"></canvas>
+
+  <!-- In-game HUD buttons (DOM for reliable 44px+ touch targets) -->
+  <div id="hud" class="hidden">
+    <button id="btn-undo" class="hud-btn" type="button" aria-label="Undo last drop" disabled>
+      <span class="ico">&#8630;</span><span class="lbl">UNDO</span><span class="tag" id="undo-tag">FREE</span>
+    </button>
+    <button id="btn-pause" class="hud-btn" type="button" aria-label="Pause"><span class="ico pause-ico"></span></button>
+    <button id="btn-clear" class="danger-btn hidden" type="button">
+      <span class="ico">&#9889;</span>CLEAR 3 SMALLEST<span class="tag" id="clear-tag">BONUS</span>
+    </button>
+  </div>
+
+  <div id="toast" aria-live="polite"></div>
+
+  <div id="overlay">
+    <!-- MAIN MENU -->
+    <section id="scr-menu" class="screen">
+      <div class="logo">
+        <div class="logo-sub">NEON ARCADE PRESENTS</div>
+        <h1 class="title"><span class="t1">NEON</span><span class="t2">MERGE</span></h1>
+        <div class="tagline">DROP &middot; MERGE &middot; GO SUPERNOVA</div>
+      </div>
+      <div class="menu-stats">
+        <div><small>BEST</small><b id="m-best">0</b></div>
+        <div><small>COINS</small><b id="m-coins" class="coin">0</b></div>
+        <div><small>STREAK</small><b id="m-streak">0</b></div>
+      </div>
+      <button id="btn-play" class="btn primary" type="button">PLAY</button>
+      <button id="btn-daily" class="btn magenta" type="button">DAILY CHALLENGE<small id="daily-sub"></small></button>
+      <div class="row">
+        <button id="btn-skins" class="btn secondary" type="button">SKINS</button>
+        <button id="btn-ach" class="btn secondary" type="button">AWARDS</button>
+      </div>
+      <div class="row toggles">
+        <button id="tg-sound" class="tg" type="button">SOUND <b>ON</b></button>
+        <button id="tg-music" class="tg" type="button">MUSIC <b>ON</b></button>
+      </div>
+      <div class="footnote">v1.0 &middot; Neon Arcade</div>
+    </section>
+
+    <!-- PAUSE -->
+    <section id="scr-pause" class="screen hidden">
+      <div class="panel">
+        <h2 class="heading">PAUSED</h2>
+        <div class="muted" id="pause-info"></div>
+        <button id="btn-resume" class="btn primary" type="button">RESUME</button>
+        <button id="btn-restart" class="btn secondary" type="button">RESTART</button>
+        <button id="btn-quit" class="btn secondary" type="button">MAIN MENU</button>
+        <div class="row toggles">
+          <button id="tg-sound2" class="tg" type="button">SOUND <b>ON</b></button>
+          <button id="tg-music2" class="tg" type="button">MUSIC <b>ON</b></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- GAME OVER -->
+    <section id="scr-over" class="screen hidden">
+      <div class="panel over">
+        <div id="over-newbest" class="newbest hidden">NEW BEST!</div>
+        <h2 class="heading" id="over-title">GAME OVER</h2>
+        <div class="score-big" id="over-score">0</div>
+        <div class="over-grid">
+          <div><small>BEST</small><b id="over-best">0</b></div>
+          <div><small>BIGGEST</small><b id="over-tier">-</b></div>
+          <div><small>MERGES</small><b id="over-merges">0</b></div>
+          <div><small>COMBO</small><b id="over-combo">0</b></div>
+        </div>
+        <div class="coins-earned"><span class="coin-ico"></span><span>+<b id="over-coins">0</b> COINS</span></div>
+        <button id="btn-double" class="btn gold" type="button">2&times; COINS<span class="adtag" id="double-tag">BONUS</span></button>
+        <button id="btn-continue" class="btn magenta" type="button">CONTINUE<small>clears orbs above the line</small><span class="adtag" id="continue-tag">BONUS</span></button>
+        <div class="row">
+          <button id="btn-retry" class="btn primary" type="button">RETRY</button>
+          <button id="btn-menu2" class="btn secondary" type="button">MENU</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKINS -->
+    <section id="scr-skins" class="screen hidden">
+      <div class="panel wide">
+        <div class="panel-head">
+          <h2 class="heading">ORB SKINS</h2>
+          <div class="coin-pill"><span class="coin-ico"></span><b id="skins-coins">0</b></div>
+        </div>
+        <div class="muted">Earn coins by scoring. Skins are cosmetic.</div>
+        <div id="skin-grid" class="skin-grid"></div>
+        <button id="btn-skins-back" class="btn secondary" type="button">BACK</button>
+      </div>
+    </section>
+
+    <!-- ACHIEVEMENTS -->
+    <section id="scr-ach" class="screen hidden">
+      <div class="panel wide">
+        <div class="panel-head">
+          <h2 class="heading">AWARDS</h2>
+          <div class="coin-pill"><b id="ach-count">0/0</b></div>
+        </div>
+        <div id="ach-list" class="ach-list"></div>
+        <button id="btn-ach-back" class="btn secondary" type="button">BACK</button>
+      </div>
+    </section>
+  </div>
+</div>
+<script src="./monetize.js"></script>
+<script src="./game.js"></script>
+</body>
+</html>

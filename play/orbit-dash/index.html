@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a18">
+<meta name="description" content="Orbit Dash — one-touch neon arcade. Flip orbits, dodge the lasers, chase the combo.">
+<title>Orbit Dash</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="game" aria-label="Orbit Dash game canvas"></canvas>
+
+  <!-- In-game HUD controls (DOM so they are real 44px touch targets) -->
+  <div id="hud" class="layer hidden">
+    <button id="btn-pause" class="icon-btn" aria-label="Pause" title="Pause">II</button>
+  </div>
+
+  <!-- Main menu -->
+  <section id="menu" class="layer panel-layer hidden">
+    <div class="menu-top">
+      <div class="coins chip" id="menu-coins"><span class="coin-ic"></span><span id="menu-coins-val">0</span></div>
+      <div class="chip" id="menu-streak" title="Daily streak">STREAK <b id="menu-streak-val">1</b></div>
+      <button class="icon-btn" id="btn-sound" aria-label="Toggle sound">SFX</button>
+      <button class="icon-btn" id="btn-music" aria-label="Toggle music">MUS</button>
+    </div>
+    <div class="menu-center">
+      <h1 class="title"><span class="t1">ORBIT</span><span class="t2">DASH</span></h1>
+      <p class="sub">TAP TO FLIP ORBIT · DODGE · COMBO</p>
+      <div class="best-line">BEST <b id="menu-best">0</b></div>
+      <button id="btn-play" class="btn primary huge">PLAY</button>
+      <div class="menu-row">
+        <button id="btn-skins" class="btn ghost">SHIPS</button>
+        <button id="btn-missions" class="btn ghost">MISSIONS <span class="dot hidden" id="missions-dot"></span></button>
+        <button id="btn-daily" class="btn ghost">DAILY <span class="dot hidden" id="daily-dot"></span></button>
+        <button id="btn-achievements" class="btn ghost">AWARDS</button>
+      </div>
+    </div>
+    <div class="menu-foot">SPACE / CLICK / TAP · ONE TOUCH</div>
+  </section>
+
+  <!-- Pause -->
+  <section id="pause" class="layer panel-layer hidden">
+    <div class="panel small">
+      <h2>PAUSED</h2>
+      <button id="btn-resume" class="btn primary">RESUME</button>
+      <button id="btn-quit" class="btn ghost">MENU</button>
+    </div>
+  </section>
+
+  <!-- Game over -->
+  <section id="gameover" class="layer panel-layer hidden">
+    <div class="panel">
+      <div class="go-head">
+        <div class="go-label" id="go-label">RUN OVER</div>
+        <div class="go-score" id="go-score">0</div>
+        <div class="go-best" id="go-best">BEST 0</div>
+      </div>
+      <div class="stats">
+        <div class="stat"><span class="k">COINS</span><span class="v" id="go-coins">+0</span></div>
+        <div class="stat"><span class="k">DODGED</span><span class="v" id="go-dodged">0</span></div>
+        <div class="stat"><span class="k">NEAR MISS</span><span class="v" id="go-near">0</span></div>
+        <div class="stat"><span class="k">TIME</span><span class="v" id="go-time">0s</span></div>
+      </div>
+      <div class="go-actions">
+        <button id="btn-revive" class="btn reward big">REVIVE<small id="revive-sub">WATCH AD · CONTINUE RUN</small></button>
+        <button id="btn-double" class="btn reward">DOUBLE COINS<small id="double-sub">WATCH AD · x2</small></button>
+        <div class="row">
+          <button id="btn-retry" class="btn primary">RETRY</button>
+          <button id="btn-menu" class="btn ghost">MENU</button>
+        </div>
+      </div>
+      <div class="go-missions" id="go-missions"></div>
+    </div>
+  </section>
+
+  <!-- Skins -->
+  <section id="skins" class="layer panel-layer hidden">
+    <div class="panel wide">
+      <div class="panel-head">
+        <h2>HANGAR</h2>
+        <div class="coins chip"><span class="coin-ic"></span><span id="skins-coins">0</span></div>
+        <button class="icon-btn close" data-close="skins" aria-label="Close">×</button>
+      </div>
+      <div class="tabs">
+        <button class="tab active" data-tab="ships">SHIPS</button>
+        <button class="tab" data-tab="trails">TRAILS</button>
+      </div>
+      <div class="grid" id="skins-grid"></div>
+    </div>
+  </section>
+
+  <!-- Missions -->
+  <section id="missions" class="layer panel-layer hidden">
+    <div class="panel">
+      <div class="panel-head">
+        <h2>DAILY MISSIONS</h2>
+        <button class="icon-btn close" data-close="missions" aria-label="Close">×</button>
+      </div>
+      <p class="hint">New missions every day. Rewards drop straight into your wallet.</p>
+      <div class="list" id="missions-list"></div>
+      <div class="timer" id="missions-timer"></div>
+    </div>
+  </section>
+
+  <!-- Daily: streak + prize wheel -->
+  <section id="daily" class="layer panel-layer hidden">
+    <div class="panel">
+      <div class="panel-head">
+        <h2>DAILY PRIZE</h2>
+        <button class="icon-btn close" data-close="daily" aria-label="Close">×</button>
+      </div>
+      <div class="streak-row" id="streak-row"></div>
+      <div class="wheel-wrap">
+        <div class="wheel-pointer"></div>
+        <div class="wheel" id="wheel"></div>
+        <div class="wheel-hub"></div>
+      </div>
+      <div class="wheel-result" id="wheel-result"></div>
+      <button id="btn-spin" class="btn reward big">SPIN<small id="spin-sub">WATCH AD · FREE PRIZE</small></button>
+    </div>
+  </section>
+
+  <!-- Achievements -->
+  <section id="achievements" class="layer panel-layer hidden">
+    <div class="panel">
+      <div class="panel-head">
+        <h2>AWARDS <span class="count" id="ach-count"></span></h2>
+        <button class="icon-btn close" data-close="achievements" aria-label="Close">×</button>
+      </div>
+      <div class="list" id="ach-list"></div>
+    </div>
+  </section>
+
+  <div id="toasts"></div>
+  <div id="flash"></div>
+</div>
+
+<script src="./monetize.js"></script>
+<script src="./audio.js"></script>
+<script src="./data.js"></script>
+<script src="./game.js"></script>
+<script src="./render.js"></script>
+<script src="./ui.js"></script>
+</body>
+</html>

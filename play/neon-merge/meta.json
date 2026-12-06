@@ -1,0 +1,29 @@
+{
+  "slug": "neon-merge",
+  "title": "Neon Merge",
+  "tagline": "Drop glowing orbs, merge pairs, grow a Neon Sun.",
+  "shortDescription": "A physics drop-and-merge puzzle. Drop neon orbs, touch two of a kind to merge them bigger, chain combos and reach the Neon Sun before the stack crosses the line.",
+  "longDescription": "Neon Merge is a drop-and-merge physics puzzle with a neon arcade glow. Aim, release, and watch your orb tumble into the container. When two orbs of the same kind touch they pop and fuse into the next, bigger orb: Spark, Mote, Glint, Pulsar, Comet, Nova, Quasar, Nebula, Giant, Blazar and finally the Neon Sun. Chain merges within a second of each other to build combos worth up to triple points.\n\nEvery decision matters. Big orbs are heavy and shove the stack around, small orbs slip into gaps, and anything that sits above the line for too long ends the run. Use your one free undo wisely, and when things get tight you can clear the three smallest orbs, continue once after a game over, or double your coins.\n\nPlay Classic for the high score, or take on the Daily Challenge: everyone in the world gets the same orb sequence today, with its own best score. Earn coins from every run to unlock six orb skins (Neon, Candy, Planets, Pixel, Void and Chrome), collect 18 awards, and keep your daily streak alive for bonus coins.\n\nPlays great with mouse, keyboard or touch, in portrait or landscape, and loads instantly with no downloads. Can you make two Neon Suns collide and trigger a Supernova?",
+  "genre": ["puzzle", "casual"],
+  "tags": ["merge", "physics", "watermelon game", "suika", "drop", "combo", "daily challenge", "relaxing", "arcade", "neon"],
+  "orientation": "portrait",
+  "controls": "Mouse: move to aim, click to drop. Keyboard: arrows/A-D aim, Space/Enter drop, Z undo, P/Esc pause. Touch: drag to aim, release to drop.",
+  "ageRating": "everyone",
+  "version": "1.0.0",
+  "features": [
+    "Custom, stable 2D physics: 40+ orbs settle without jitter at 60 fps",
+    "11 orb tiers from Spark to Neon Sun, with a Supernova when two Suns collide",
+    "Combo system: chain merges for up to 3x points",
+    "Daily Challenge with a seeded orb sequence shared by every player",
+    "6 unlockable orb skins bought with coins earned from your scores",
+    "18 awards and a daily streak bonus",
+    "Undo, clear-3, continue and double-coins rewarded boosts",
+    "Procedural neon art, Web Audio SFX and generative ambient music",
+    "Portrait and landscape layouts, mouse, keyboard and touch",
+    "Instant load, works offline, no accounts"
+  ],
+  "monetization": {
+    "rewarded": ["undo last drop", "clear three smallest orbs", "continue once", "double coins"],
+    "interstitial": ["game over (on retry / menu)"]
+  }
+}

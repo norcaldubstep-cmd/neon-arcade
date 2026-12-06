@@ -1,0 +1,5 @@
+# ads.txt for https://norcaldubstep-cmd.github.io/neon-arcade
+# This file is intentionally comment-only until Google AdSense approves the site.
+# After approval, replace this comment with the line AdSense gives you, which looks like:
+# google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
+# Then rebuild + redeploy. Spec: https://iabtechlab.com/ads-txt/
